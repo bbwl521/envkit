@@ -1,0 +1,68 @@
+/* theme.css —— 设计变量与基础排版
+   只放：颜色变量、reset、body 背景、标题、通用间距
+   不放：任何具体组件的样式（那些在 components.css） */
+
+:root{
+  --bg:#080b11;
+  --card:#131b27;
+  --card2:#1a2433;
+  --line:#22303f;
+  --txt:#e8eefa;
+  --dim:#8296ad;
+  --dim2:#5d6f85;
+  --accent:#4d7cfe;
+  --accent2:#8b5cf6;
+  --ok:#2fd07b;
+  --warn:#ffb020;
+  --bad:#ff5560;
+  --grad:linear-gradient(135deg,#3b6bf5,#8b5cf6);
+  --nav-h:64px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+html,body{margin:0;padding:0}
+
+body{
+  background:
+    radial-gradient(900px 500px at 15% -8%, rgba(77,124,254,.20), transparent 60%),
+    radial-gradient(700px 420px at 95% 0%, rgba(139,92,246,.16), transparent 55%),
+    var(--bg);
+  color:var(--txt);
+  font:15px/1.55 -apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  padding:calc(14px + env(safe-area-inset-top)) 14px
+          calc(var(--nav-h) + 32px + env(safe-area-inset-bottom));
+  min-height:100vh;
+}
+
+/* 顶部标题区 */
+.head{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+.logo{
+  width:40px;height:40px;border-radius:12px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:16px;box-shadow:0 8px 22px rgba(77,124,254,.35);
+}
+.head h1{font-size:17px;margin:0;letter-spacing:.2px}
+.head .dev{font-size:11px;color:var(--dim2);margin-top:1px}
+
+/* 视图切换 */
+.view{display:block}
+.hide{display:none!important}
+
+/* 小标题条 */
+.sec-title{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:18px 2px 9px;font-size:12px;color:var(--dim);
+}
+.sec-title span{letter-spacing:.5px}
+
+/* 内联代码 */
+code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px;font-size:11.5px}
+
+/* 顶部错误横幅 */
+#errbar{
+  display:none;position:fixed;left:8px;right:8px;top:8px;z-index:99;
+  background:rgba(255,85,96,.16);border:1px solid rgba(255,85,96,.5);
+  color:#ffb3b8;border-radius:12px;padding:10px 12px;
+  font-size:11.5px;line-height:1.5;
+}

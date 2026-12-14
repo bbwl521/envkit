@@ -1,0 +1,13 @@
+# 构建产物（打包时的临时目录与 zip 都在仓库外，这里只兜底）
+_stage*/
+*.zip.tmp
+
+# 个人设备快照：这些是把本机配置打包进来做「刷机一键恢复」用的，
+# 含 UID 名单、HMA/FuseHide 规则、LSPosed 配置与 keybox.xml（证明密钥）。
+# 不进仓库，避免以后推到公开平台时把设备指纹和密钥一起带出去。
+assets/restore/config/
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
+desktop.ini

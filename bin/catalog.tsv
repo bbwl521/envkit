@@ -1,0 +1,13 @@
+# 大框架目录表：id|显示名|源类型|源地址|作用说明
+# 源类型 json = 官方 updateJson（返回 version/versionCode/zipUrl）
+# 源类型 gh   = GitHub 仓库（返回 releases/latest，从资产名里取版本码）
+# 源类型 bundle = 无公开在线源；zip 内置在 envkit/assets/，装 envkit 时一起装
+# id 与 /data/adb/modules/<id> 目录名一致，用来读本机已装版本号做比较
+nomount|NoMount|json|https://raw.githubusercontent.com/maxsteeel/nomount/master/update.json|VFS 路径重定向，抹掉模块挂载痕迹
+zygisk_fusehide|Zygisk - FuseHide|json|https://raw.githubusercontent.com/XiaoTong6666/FuseHide/pages/fusehide_zygisk.json|文件/媒体库层隐藏，挡住扫描类读取
+hma_oss_zygisk|HMA-OSS Zygisk|json|https://furkank.net/hma_oss_update_checker.json|隐藏应用包名、进程与安装列表
+oh_my_keymint|CustomMyKeymint|json|https://raw.githubusercontent.com/ITxiao6666/CustomMyKeymint/changelog/update.json|伪造 Keymint/证明链属性，压硬件指纹
+zygisk_lsposed|LSPosed|json|https://lsposed.zip/update.json|Xposed 框架底座，HMA 等模块依赖它
+zygisksu|Zygisk Next|gh|Dr-TSNG/ZygiskNext|Zygisk 注入底座，FuseHide 依赖它
+strongbox_off|StrongBox Off|bundle|strongbox_off-v2.5.1.zip|停 strongbox HAL、遮 VINTF 与权限 XML 声明；与 CustomMyKeymint 搭配压硬件证明链（无公开在线源，走内置包）
+cq_uid_seccomp|UID 过滤|bundle|restore/modules/cq_uid_seccomp-0.2.8.zip|seccomp 遮 getpriority 存在性探针，挡春秋 4.6.6 (2)；Maple 切勿入配置（无公开在线源，走内置包）

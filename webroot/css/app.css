@@ -1,0 +1,71 @@
+/* app.css —— Vue 版新增与调整的样式
+   原有组件样式仍在 components.css，这里只放新写法需要的东西 */
+
+/* 分数环进度条的动画（数值由 Vue 绑定） */
+.ringbar{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+
+/* 报错横幅：由 Vue 决定显示，覆盖 theme.css 里的默认隐藏 */
+#errbar.on{display:block}
+
+/* 底部导航的可点区域 */
+.nav div{cursor:pointer;user-select:none}
+
+/* 搜索框里的图标 */
+.search .ico{opacity:.55;font-size:14px}
+
+/* 按钮行第一行不加上边距（原来靠内联样式） */
+.btnrow.first{margin-top:0}
+
+/* 总览：目标 App 一行 */
+.tgt{margin-top:9px;font-size:13px}
+
+/* 通道自检里的灰字 */
+.hint.dim{color:var(--dim2);margin-top:6px}
+
+/* 列表行可点击 */
+.mod.tap{cursor:pointer}
+.mod.tap:active{background:rgba(255,255,255,.03)}
+.mod .ops{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.mod .sub2.desc{margin-top:2px}
+
+/* 框架源列表与上方按钮的间距 */
+.fw-list{margin-top:8px}
+
+/* 结果页的标题行 */
+.rowhead{display:flex;align-items:center;gap:8px}
+.rowhead .info{flex:1;min-width:0}
+.rowhead .nm{font-size:14px;font-weight:600;word-break:break-all}
+.rowhead .sub2{font-size:10.5px;color:var(--dim2)}
+
+/* 开关：切换中半透明，提示正在写入 */
+.sw.busy{opacity:.45;pointer-events:none}
+
+/* 任务面板结束后的对勾 / 叉 */
+.pmark{flex:0 0 14px;width:14px;height:14px;text-align:center;font-size:13px;line-height:14px;font-weight:700}
+.pmark.ok{color:var(--ok)}
+.pmark.bad{color:var(--bad)}
+
+/* 一行式提示 + 展开链接（简版布局用） */
+.hint-mini{font-size:12px;color:var(--sub,#9aa3b8);line-height:1.7;margin-top:8px}
+.hint-mini b{color:var(--warn,#e0b34a)}
+.link{color:var(--pri,#8f7ff5);font-size:12px;cursor:pointer;margin-left:6px;white-space:nowrap}
+
+/* 行容器：左信息右控件，信息可缩行内换行，控件不被挤到下一行 */
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row .info{flex:1;min-width:0}
+.row > .sw{flex:0 0 auto}
+
+/* 已装应用选择器：底部弹层 */
+.pk-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end}
+.pk-sheet{width:100%;max-height:78vh;background:var(--card,#151a24);border-radius:18px 18px 0 0;
+  display:flex;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box}
+.pk-head{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:10px}
+.pk-head .px{cursor:pointer;padding:0 6px;font-size:18px;color:var(--sub,#9aa3b8)}
+.pk-list{overflow-y:auto;flex:1;min-height:140px;margin-top:6px}
+.pk-row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.05)}
+.pk-row.dis{opacity:.45}
+.pk-check{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:1.5px solid #3a4356;color:transparent;
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+.pk-check.on{background:var(--pri,#6d5ef0);border-color:var(--pri,#6d5ef0);color:#fff}
+.tag{font-size:11px;color:var(--warn,#e0b34a);border:1px solid rgba(224,179,74,.35);border-radius:8px;padding:2px 6px;white-space:nowrap}
+.pk-foot{padding-top:10px}

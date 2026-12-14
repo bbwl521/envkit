@@ -1,0 +1,19 @@
+# 全部文本按 LF 存：这是给 Android 用的模块，脚本一旦被检出成 CRLF，
+# 设备上 sh 会报 "not found"（行尾多了 \r），所以这里强制锁死。
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.tsv  text eol=lf
+*.prop text eol=lf
+*.md   text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+
+# 二进制：apk / 模块 zip / tar.gz / 密钥箱，别做行尾转换也别做文本 diff
+*.apk  binary
+*.zip  binary
+*.jar  binary
+*.gz   binary
+*.png  binary
