@@ -1,6 +1,6 @@
 id=envkit
 name=环境体检工具箱
-version=0.6.8
-versionCode=36
+version=0.6.9
+versionCode=37
 author=me
-description=仪表盘体检 / 检测前预检（maps 侧信道分层·分身 uid·残留文件名·Shizuku·权限名单·日志关键字）/ 应用隐藏 / UID 过滤接管 / 模块状态 / 外部视角（含 getpriority 侧信道监测）/ 框架商店 / 检测前清场 / 刷机一键恢复（HMA 交由原生管理器；Vue 模块化前端 + 实时日志）
+description=仪表盘体检 / 检测前预检（maps 侧信道分层·多用户/分身 uid·残留文件名·Shizuku·权限名单·日志关键字）/ 应用隐藏 / UID 过滤接管 / 模块状态 / 外部视角（含 getpriority 侧信道监测）/ 框架商店 / 检测前清场 / 刷机一键恢复（HMA 交由原生管理器；Vue 模块化前端 + 实时日志）

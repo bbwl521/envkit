@@ -29,7 +29,8 @@ export PATH
 #   grep '^Uid:' /proc/<pid>/status   取每个进程的真实 uid，用来区分应用与 root
 #   grep -oE <关键字> /proc/<pid>/maps 找框架路径是否被映射进这个应用进程（maps 是检测器最爱）
 #   tr '\0' '\n' < /proc/<pid>/cmdline 取进程名，给上面的命中配一个可读的包名
-#   awk 过滤 90000~99999            Android 分身/双开的 uid 段
+#   awk 取 uid 后按 userId 分组      uid = userId*100000 + appId：userId>=1 才是工作资料/分身；
+#                                    90000~99999 是 isolated 沙箱进程，单独计数不算分身
 #   ls /data/local/tmp /sdcard      只列名字，按字形匹配 magisk/ksu/shizuku/模块包
 #   settings get secure ...         读无障碍与通知监听名单（自动化工具都挂在这两个列表上）
 #   pm list packages                查 Shizuku 是否在册（Shizuku 本身就是强 root 信号）
@@ -108,14 +109,26 @@ if [ "$TOOLN" -gt 0 ] || [ "$SYSN" -gt 0 ]; then
   mark ok maps_self "工具与系统自身命中" "$((TOOLN+SYSN)) 个" "已忽略：${TOOLL}${SYSL}它们本来就需要访问框架路径，不算暴露"
 fi
 
-# ---------------- 2. 分身 uid ----------------
-say "2/6 查分身/双开 uid"
-cl=$(awk '/^Uid:/{print $2}' /proc/[0-9]*/status 2>/dev/null \
-     | sort -u | awk '$1>=90000 && $1<100000' | wc -l | tr -d ' ')
-if [ "$cl" -eq 0 ]; then
-  mark ok clone "分身/双开 uid" "0 个" "没有 9xxxx 段 uid，检测器无从对比"
+# ---------------- 2. 多用户 / 分身 ----------------
+say "2/6 查多用户与分身 uid"
+# 判定口径（0.6.9 修正）：uid = userId*100000 + appId
+#   主用户 userId=0     → uid 10000~19999
+#   工作资料 userId=10  → 10xxxxx
+#   小米分身 userId=999 → 999xxxx
+#   90000~99999 是 Android 的 isolated 进程（WebView 渲染沙箱等），跟分身无关，
+#   以前把它算进来，没双开也会报"分身 N 个"，属于误判
+mul=$(awk '/^Uid:/{print $2}' /proc/[0-9]*/status 2>/dev/null | sort -u | awk '$1>=100000')
+mnn=$(printf '%s' "$mul" | grep -c . )
+iso=$(awk '/^Uid:/{print $2}' /proc/[0-9]*/status 2>/dev/null | sort -u \
+      | awk '$1>=90000 && $1<100000' | wc -l | tr -d ' ')
+if [ "$mnn" -eq 0 ]; then
+  mark ok clone "多用户/分身 uid" "0 个" "只有主用户（userId=0），检测器没有第二个用户可比"
 else
-  mark warn clone "分身/双开 uid" "$cl 个" "存在 9xxxx 段进程 → 双开的应用会被判为分身环境"
+  ids=$(printf '%s' "$mul" | awk '{print "userId="int($1/100000)}' | sort -u | tr '\n' ' ')
+  mark warn clone "多用户/分身 uid" "$mnn 个" "${ids}→ 非主用户的应用会被判为分身/工作环境"
+fi
+if [ "$iso" -gt 0 ]; then
+  mark ok isolate "隔离进程" "$iso 个" "WebView/渲染沙箱用的 isolated uid，正常现象，不算分身"
 fi
 
 # ---------------- 3. 残留文件 ----------------
@@ -128,10 +141,12 @@ for d in /data/local/tmp /sdcard/Download /sdcard; do
     case " $CLEAN_KEEP " in *" $b "*) continue ;; esac
     case "$b" in
       *magisk*|*Magisk*|*ksu*|*KSU*|*KernelSU*|*shizuku*|*Shizuku*|*module*.zip|*nomount*|\
-      *fusehide*|*FuseHide*|*envkit*|*lspd*|*zygisk*|*Zygisk*|*supersu*|*getpriority*|\
+      *fusehide*|*FuseHide*|*lspd*|*zygisk*|*Zygisk*|*supersu*|*getpriority*|\
       *kpm*|*KPM*)
+        # 注意：不再匹配 *envkit* —— 那是本模块自己的报告目录（action.sh 正在用），
+        # 而且 "envkit" 不是任何检测器会认的 root 关键词，算进来纯属自扰
         if [ -d "$f" ]; then t=目录; else t=文件; fi
-        CNT=$((CNT+1)); [ "$CNT" -le 4 ] && EX="$EX$b($t)；" ;;
+        CNT=$((CNT+1)); [ "$CNT" -le 4 ] && EX="$EX$f($t)；" ;;
     esac
   done
 done

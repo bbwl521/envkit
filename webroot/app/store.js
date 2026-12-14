@@ -11,9 +11,9 @@
 
 (function(){
   const S = Vue.reactive({
-    version: '0.6.8',
+    version: '0.6.9',
     view: 'dash',                 // 当前页面：dash/apps/uid/mods/probe/store
-    devinfo: '界面 v0.6.8',
+    devinfo: '界面 v0.6.9',
     busy: {},                     // 按钮忙碌态，键由各页面自己起
     toast: { msg: '', show: false },
     errbar: '',                   // 页面脚本报错横幅，点一下关闭
